@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IndianSpotify - Web Player: Music for everyone</title>
+  <!-- Google Fonts Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app-container">
+    <!-- Sidebar (Desktop Navigation & Library) -->
+    <aside id="sidebar">
+      <!-- Logo -->
+      <div class="logo-container" id="sidebar-logo">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="#1ed760">
+          <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.783-8.893-.98-.336.075-.67-.135-.746-.472-.075-.336.136-.67.472-.746 3.856-.88 7.15-.5 9.822 1.137.295.18.387.566.207.86zm1.225-2.72c-.227.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.078-1.182-.413.125-.85-.107-.975-.52-.125-.413.107-.85.52-.975 3.67-1.114 8.243-.574 11.347 1.33.367.228.487.708.26 1.075zm.107-2.833C14.384 8.78 8.5 8.59 5.118 9.615c-.514.156-1.05-.133-1.206-.648-.156-.514.133-1.05.648-1.206 3.882-1.18 10.38-.96 14.453 1.46.463.275.614.873.34 1.336-.275.463-.873.614-1.337.34z"/>
+        </svg>
+        <span class="logo-text">IndianSpotify</span>
+      </div>
+
+      <!-- Navigation links -->
+      <nav class="nav-group">
+        <a href="#" class="nav-link active" id="nav-home">
+          <!-- Home Filled Icon -->
+          <svg class="icon-outline" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+            <path d="M12.5 3.247a1 1 0 0 0-1 0L4 7.577V20h5.5v-6h5v6H20V7.577l-7.5-4.33zm-2-.866a3 3 0 0 1 3 0l7.5 4.33A2 2 0 0 1 22 8.441V21a1 1 0 0 1-1 1h-7.5v-6h-3v6H3a1 1 0 0 1-1-1V8.441a2 2 0 0 1 1-1.732l7.5-4.33z"/>
+          </svg>
+          <svg class="icon-filled" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="display: none;">
+            <path d="M12.5 3.247a1 1 0 0 0-1 0L4 7.577V22h5.5v-6h5v6H20V7.577l-7.5-4.33z"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <a href="#" class="nav-link" id="nav-search">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <line x1="16" y1="16" x2="22" y2="22" stroke-linecap="round" />
+          </svg>
+          <span>Search</span>
+        </a>
+      </nav>
+
+      <!-- Library Panel -->
+      <div class="library-panel">
+        <div class="library-header">
+          <button class="library-title-btn">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+              <path d="M3 22a1 1 0 0 1-1-1V3a1 1 0 0 1 2 0v18a1 1 0 0 1-1 1zM12.5 2C10.567 2 9 3.567 9 5.5V19.5c0 1.933 1.567 3.5 3.5 3.5s3.5-1.567 3.5-3.5V5.5C16 3.567 14.433 2 12.5 2zm1.5 17.5c0 .827-.673 1.5-1.5 1.5s-1.5-.673-1.5-1.5V5.5c0-.827.673-1.5 1.5-1.5s1.5.673 1.5 1.5v14zm7-17.5c-1.933 0-3.5 1.567-3.5 3.5V19.5c0 1.933 1.567 3.5 3.5 3.5s3.5-1.567 3.5-3.5V5.5C24.5 3.567 22.933 2 21 2z"/>
+            </svg>
+            <span>Your Library</span>
+          </button>
+          <button class="icon-btn-library" id="create-playlist-btn" title="Create Playlist">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M12 2a1 1 0 0 1 1 1v8h8a1 1 0 0 1 0 2h-8v8a1 1 0 0 1-2 0v-8H3a1 1 0 0 1 0-2h8V3a1 1 0 0 1 1-1z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="library-filters">
+          <span class="pill-filter active" data-filter="all">Playlists</span>
+        </div>
+
+        <!-- Scrollable library list -->
+        <div class="library-list-container">
+          <ul id="library-list">
+            <!-- Liked Songs (Pinned) -->
+            <li class="library-item liked-songs-item" id="lib-liked-songs">
+              <div class="lib-cover-wrapper">
+                <img src="covers/liked_songs.svg" alt="Liked Songs" class="lib-cover">
+              </div>
+              <div class="lib-info">
+                <span class="lib-title">Liked Songs</span>
+                <span class="lib-meta">
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="#1ed760" style="display:inline; vertical-align:middle; margin-right:3px;">
+                    <path d="M1.69 2.75C1.69 1.25 3.1 0 4.81 0c1.07 0 2.05.54 2.62 1.4L8 2.2l.57-.8A3.19 3.19 0 0 1 11.19 0c1.71 0 3.12 1.25 3.12 2.75 0 2.8-2.75 5.56-6.06 8.3L8 11.3l-.25-.2A10.87 10.87 0 0 1 1.69 2.75z"/>
+                  </svg> Playlist • <span id="liked-songs-count">0</span> songs
+                </span>
+              </div>
+            </li>
+            <!-- Dynamic Playlists rendered here by JS -->
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+      <!-- Fixed Header at the top -->
+      <header id="main-header">
+        <div class="header-left">
+          <!-- Back and Forward navigation buttons -->
+          <button class="nav-circle-btn" id="history-back" title="Go back">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M15.293 19.293a1 1 0 0 1-1.414 0l-7-7a1 1 0 0 1 0-1.414l7-7a1 1 0 0 1 1.414 1.414L9.414 12l5.879 5.879a1 1 0 0 1 0 1.414z"/>
+            </svg>
+          </button>
+          <button class="nav-circle-btn" id="history-forward" title="Go forward">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M8.707 19.293a1 1 0 0 0 1.414 0l7-7a1 1 0 0 0 0-1.414l-7-7a1 1 0 0 0-1.414 1.414L14.586 12l-5.879 5.879a1 1 0 0 0 0 1.414z"/>
+            </svg>
+          </button>
+
+          <!-- Search Bar (shown only on Search view) -->
+          <div class="search-input-wrapper" id="header-search-bar" style="display: none;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <line x1="16" y1="16" x2="22" y2="22" stroke-linecap="round" />
+            </svg>
+            <input type="text" placeholder="What do you want to play?" id="search-input" autocomplete="off">
+            <button class="clear-search-btn" id="clear-search-btn" style="display: none;">&times;</button>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Profile Badge -->
+          <button class="profile-btn" id="profile-menu-btn">
+            <img src="https://res.cloudinary.com/dacwefg2a/image/upload/v1779347000/avatar_placeholder.jpg" alt="User avatar" class="profile-avatar" onerror="this.src='https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y'">
+            <span class="profile-name">Music Fan</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M7 10l5 5 5-5H7z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <div id="view-container">
+        
+        <!-- HOME VIEW -->
+        <section class="app-view active" id="view-home">
+          <div class="home-hero-bg"></div>
+          <div class="view-inner">
+            <h1 class="view-heading" id="time-greeting">Good afternoon</h1>
+            
+            <!-- Quick grids (Recent / Pin playlists) -->
+            <div class="quick-grid" id="home-quick-grid">
+              <!-- Rendered dynamically by JS -->
+            </div>
+
+            <!-- Curated Sections -->
+            <div class="home-section">
+              <div class="section-header">
+                <h2>Featured Playlists</h2>
+              </div>
+              <div class="card-grid" id="featured-playlists-grid">
+                <!-- Rendered dynamically by JS -->
+              </div>
+            </div>
+
+            <div class="home-section">
+              <div class="section-header">
+                <h2>Top Songs</h2>
+              </div>
+              <div class="card-grid" id="top-songs-grid">
+                <!-- Rendered dynamically by JS -->
+              </div>
+            </div>
+
+            <div class="home-section">
+              <div class="section-header">
+                <h2>Featured Artists</h2>
+              </div>
+              <div class="card-grid" id="featured-artists-grid">
+                <!-- Rendered dynamically by JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEARCH VIEW -->
+        <section class="app-view" id="view-search">
+          <div class="view-inner">
+            <!-- Browse All Grid (Initially shown when no search query) -->
+            <div id="search-browse-categories">
+              <h2 class="section-title">Browse all</h2>
+              <div class="browse-grid">
+                <div class="browse-card" style="background-color: #e8115b;">
+                  <h3>Pop</h3>
+                  <img src="covers/tonight_again.svg" alt="Pop">
+                </div>
+                <div class="browse-card" style="background-color: #1db954;">
+                  <h3>Indie / Rock</h3>
+                  <img src="covers/care_is_heavy.svg" alt="Rock">
+                </div>
+                <div class="browse-card" style="background-color: #bc5900;">
+                  <h3>Acoustic Gems</h3>
+                  <img src="covers/taught_her.svg" alt="Acoustic">
+                </div>
+                <div class="browse-card" style="background-color: #509bf5;">
+                  <h3>Atmospheric</h3>
+                  <img src="covers/the_fog.svg" alt="Atmospheric">
+                </div>
+                <div class="browse-card" style="background-color: #7d4b32;">
+                  <h3>Folk / Soul</h3>
+                  <img src="covers/elysian_fields.svg" alt="Folk">
+                </div>
+                <div class="browse-card" style="background-color: #e1118c;">
+                  <h3>New Releases</h3>
+                  <img src="covers/liked_songs.svg" alt="New">
+                </div>
+              </div>
+            </div>
+
+            <!-- Search Results Panel (Shown when user types something) -->
+            <div id="search-results-panel" style="display: none;">
+              <div class="search-results-layout">
+                <!-- Top Result -->
+                <div class="top-result-col">
+                  <h2>Top result</h2>
+                  <div class="top-result-card" id="search-top-result">
+                    <!-- Rendered dynamically -->
+                  </div>
+                </div>
+                <!-- Songs List -->
+                <div class="songs-result-col">
+                  <h2>Songs</h2>
+                  <div class="search-songs-list" id="search-songs-results">
+                    <!-- Rendered dynamically -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PLAYLIST / ALBUM VIEW -->
+        <section class="app-view" id="view-playlist">
+          <!-- Fading Gradient Banner -->
+          <div class="playlist-banner-gradient" id="playlist-gradient-bg"></div>
+          
+          <div class="view-inner no-top-padding">
+            <div class="playlist-header">
+              <div class="playlist-cover-large-wrapper">
+                <img src="covers/liked_songs.svg" alt="Playlist Cover" class="playlist-cover-large" id="playlist-detail-cover">
+              </div>
+              <div class="playlist-header-details">
+                <span class="playlist-type" id="playlist-detail-type">PLAYLIST</span>
+                <h1 class="playlist-title" id="playlist-detail-title">Chill Vibes</h1>
+                <p class="playlist-description" id="playlist-detail-desc">A curated list of peaceful tunes for your afternoon.</p>
+                <div class="playlist-meta-info">
+                  <img src="https://res.cloudinary.com/dacwefg2a/image/upload/v1779347000/avatar_placeholder.jpg" alt="IndianSpotify" class="meta-avatar" onerror="this.src='https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y'">
+                  <span class="playlist-author" id="playlist-detail-author">IndianSpotify</span>
+                  <span class="meta-dot">•</span>
+                  <span id="playlist-detail-count">5 songs</span>,
+                  <span class="meta-duration" id="playlist-detail-duration">18 min 42 sec</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="playlist-controls">
+              <button class="play-btn-large" id="playlist-play-btn" title="Play playlist">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="#000000">
+                  <path d="M7.05 3.606a.7.7 0 0 1 1.05-.607l11.89 6.865a.7.7 0 0 1 0 1.212L8.1 17.941a.7.7 0 0 1-1.05-.607V3.606z"/>
+                </svg>
+              </button>
+              <button class="circle-action-btn" id="playlist-like-btn" title="Save to Library">
+                <svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor">
+                  <path d="M1.69 2.75C1.69 1.25 3.1 0 4.81 0c1.07 0 2.05.54 2.62 1.4L8 2.2l.57-.8A3.19 3.19 0 0 1 11.19 0c1.71 0 3.12 1.25 3.12 2.75 0 2.8-2.75 5.56-6.06 8.3L8 11.3l-.25-.2A10.87 10.87 0 0 1 1.69 2.75z"/>
+                </svg>
+              </button>
+              <button class="circle-action-btn delete-playlist-action" id="playlist-delete-btn" title="Delete Playlist" style="display: none;">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M19 4h-3.5l-1-1h-5l-1 1H5v2h14M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12z"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Song List Table -->
+            <div class="song-table-container">
+              <table class="song-table">
+                <thead>
+                  <tr>
+                    <th class="col-index">#</th>
+                    <th class="col-title">Title</th>
+                    <th class="col-album">Album</th>
+                    <th class="col-date">Date Added</th>
+                    <th class="col-duration">
+                      <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+                        <path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8.5-4.75a.75.75 0 0 0-1.5 0V8.5h3.25a.75.75 0 0 0 0-1.5H8.5V3.25z"/>
+                      </svg>
+                    </th>
+                    <th class="col-actions"></th>
+                  </tr>
+                </thead>
+                <tbody id="playlist-songs-body">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ARTIST VIEW -->
+        <section class="app-view" id="view-artist">
+          <!-- Big Artist Header Cover -->
+          <div class="artist-hero-banner" id="artist-banner-img">
+            <div class="artist-hero-overlay"></div>
+            <div class="artist-hero-details">
+              <div class="verified-badge-row">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="#3d91ff">
+                  <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+                <span>Verified Artist</span>
+              </div>
+              <h1 class="artist-big-name" id="artist-detail-name">Jeremy Korpas</h1>
+              <span class="artist-listeners" id="artist-detail-listeners">1,482,001 monthly listeners</span>
+            </div>
+          </div>
+
+          <div class="view-inner">
+            <div class="playlist-controls">
+              <button class="play-btn-large" id="artist-play-btn" title="Play artist top tracks">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="#000000">
+                  <path d="M7.05 3.606a.7.7 0 0 1 1.05-.607l11.89 6.865a.7.7 0 0 1 0 1.212L8.1 17.941a.7.7 0 0 1-1.05-.607V3.606z"/>
+                </svg>
+              </button>
+              <button class="follow-btn" id="artist-follow-btn">Follow</button>
+            </div>
+
+            <!-- Popular Tracks Section -->
+            <div class="artist-popular-section">
+              <h2>Popular</h2>
+              <div class="artist-songs-list" id="artist-popular-songs">
+                <!-- Rendered dynamically by JS -->
+              </div>
+            </div>
+
+            <!-- Biography Card -->
+            <div class="artist-bio-section">
+              <h2>About</h2>
+              <div class="artist-bio-card" id="artist-bio-card">
+                <div class="bio-bg-image" id="artist-bio-bg"></div>
+                <div class="bio-content">
+                  <div class="bio-stats">
+                    <span class="bio-listeners-count" id="artist-bio-listeners">1,482,001</span>
+                    <span class="bio-listeners-label">Monthly Listeners</span>
+                  </div>
+                  <p class="bio-text" id="artist-bio-text">Bio text goes here.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LYRICS VIEW (FULL SCREEN / DYNAMIC) -->
+        <section class="app-view" id="view-lyrics">
+          <div class="lyrics-bg-gradient" id="lyrics-gradient-bg"></div>
+          <div class="view-inner">
+            <!-- Mini-header for lyrics view -->
+            <div class="lyrics-header-panel">
+              <span class="lyrics-now-playing-label">Now Playing</span>
+              <h2 id="lyrics-song-title">Song Title</h2>
+              <span id="lyrics-song-artist">Artist Name</span>
+            </div>
+            <!-- Scrollable lyrics area -->
+            <div class="lyrics-scroll-container" id="lyrics-scroll-container">
+              <div class="lyrics-content" id="lyrics-text-wrapper">
+                <!-- Sycned or static lyrics lines here -->
+                <p class="lyrics-line lyric-placeholder">Select a song with lyrics to view them here.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- QUEUE VIEW -->
+        <section class="app-view" id="view-queue">
+          <div class="view-inner">
+            <h1 class="view-heading">Play Queue</h1>
+            
+            <div class="queue-section">
+              <h2>Now playing</h2>
+              <div class="queue-list" id="queue-now-playing">
+                <!-- Currently playing track rendered by JS -->
+              </div>
+            </div>
+
+            <div class="queue-section">
+              <h2>Next up</h2>
+              <div class="queue-list" id="queue-next-up">
+                <!-- Queue elements rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Now Playing Footer Player Bar -->
+    <footer id="now-playing-bar">
+      <!-- Left: Song details -->
+      <div class="now-playing-left">
+        <div class="current-track-cover-wrapper" id="current-track-details-btn">
+          <img src="covers/tonight_again.svg" alt="Song cover" class="current-track-cover" id="current-track-cover">
+        </div>
+        <div class="current-track-info">
+          <span class="current-track-name" id="current-track-name">Tonight Again</span>
+          <span class="current-track-artist" id="current-track-artist">Rod Kim feat. Mostly Moss</span>
+        </div>
+        <button class="like-btn" id="player-like-btn" title="Like song">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+            <path d="M1.69 2.75C1.69 1.25 3.1 0 4.81 0c1.07 0 2.05.54 2.62 1.4L8 2.2l.57-.8A3.19 3.19 0 0 1 11.19 0c1.71 0 3.12 1.25 3.12 2.75 0 2.8-2.75 5.56-6.06 8.3L8 11.3l-.25-.2A10.87 10.87 0 0 1 1.69 2.75z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Center: Playback controls -->
+      <div class="now-playing-center">
+        <div class="playback-controls">
+          <button class="control-btn" id="ctrl-shuffle" title="Enable shuffle">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+              <path d="M13.151.922a.75.75 0 0 1 1.06 0L17.96 4.67a.75.75 0 0 1 0 1.06l-3.75 3.75a.75.75 0 0 1-1.06-1.06l2.47-2.47H12a5.5 5.5 0 0 0-4.384 2.187l-.28.373a7 7 0 0 1-5.584 2.79H1v-1.5h.752a5.5 5.5 0 0 0 4.384-2.187l.28-.373A7 7 0 0 1 12 4.002h3.639L13.15.534a.75.75 0 0 1 0-1.062zM12 12.002H15.639l-2.488-2.488a.75.75 0 0 1 1.06-1.06l3.75 3.75a.75.75 0 0 1 0 1.06l-3.75 3.75a.75.75 0 0 1-1.06-1.06l2.47-2.47H12a5.5 5.5 0 0 1-4.384-2.187l-.28-.373a7 7 0 0 0-5.584-2.79H1v-1.5h.752a5.5 5.5 0 0 1 4.384 2.187l.28.373A7 7 0 0 0 12 12.002z"/>
+            </svg>
+          </button>
+          <button class="control-btn" id="ctrl-prev" title="Previous song">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+              <path d="M3.3 1a.7.7 0 0 1 .7.7v5.15l9.95-6.283A.7.7 0 0 1 15 1.18v13.64a.7.7 0 0 1-1.05.607L4 9.15v5.15a.7.7 0 0 1-.7.7H1a.7.7 0 0 1-.7-.7V1.7A.7.7 0 0 1 1 1h2.3z"/>
+            </svg>
+          </button>
+          <button class="play-pause-btn" id="ctrl-play-pause" title="Play">
+            <svg class="play-icon" viewBox="0 0 24 24" width="22" height="22" fill="#000000">
+              <path d="M7.05 3.606a.7.7 0 0 1 1.05-.607l11.89 6.865a.7.7 0 0 1 0 1.212L8.1 17.941a.7.7 0 0 1-1.05-.607V3.606z"/>
+            </svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" width="22" height="22" fill="#000000" style="display: none;">
+              <path d="M5.7 3a.7.7 0 0 0-.7.7v16.6a.7.7 0 0 0 .7.7h3.6a.7.7 0 0 0 .7-.7V3.7a.7.7 0 0 0-.7-.7H5.7zm9 0a.7.7 0 0 0-.7.7v16.6a.7.7 0 0 0 .7.7h3.6a.7.7 0 0 0 .7-.7V3.7a.7.7 0 0 0-.7-.7h-3.6z"/>
+            </svg>
+          </button>
+          <button class="control-btn" id="ctrl-next" title="Next song">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+              <path d="M12.7 1a.7.7 0 0 0-.7.7v5.15L2.05.567A.7.7 0 0 0 1 1.18v13.64a.7.7 0 0 0 1.05.607L12 9.15v5.15a.7.7 0 0 0 .7.7h2.6a.7.7 0 0 0 .7-.7V1.7a.7.7 0 0 0-.7-.7h-2.6z"/>
+            </svg>
+          </button>
+          <button class="control-btn" id="ctrl-repeat" title="Enable repeat">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+              <path d="M0 4.75A3.75 3.75 0 0 1 3.75 1h8.5A3.75 3.75 0 0 1 16 4.75v3.5h-1.5v-3.5a2.25 2.25 0 0 0-2.25-2.25h-8.5A2.25 2.25 0 0 0 1.5 4.75v3.5A2.25 2.25 0 0 0 3.75 10.5h1v1.5h-1A3.75 3.75 0 0 1 0 8.25v-3.5zM16 11.25A3.75 3.75 0 0 1 12.25 15h-8.5A3.75 3.75 0 0 1 0 11.25v-3.5h1.5v3.5a2.25 2.25 0 0 0 2.25 2.25h8.5a2.25 2.25 0 0 0 2.25-2.25v-3.5A2.25 2.25 0 0 0 12.25 5.5h-1V4h1A3.75 3.75 0 0 1 16 7.75v3.5z"/>
+            </svg>
+            <span class="repeat-indicator-one" style="display: none;">1</span>
+          </button>
+        </div>
+
+        <div class="playback-progress">
+          <span class="progress-time" id="progress-current-time">0:00</span>
+          <div class="progress-bar-wrapper" id="progress-bar-container">
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="progress-bar-fill"></div>
+              <div class="progress-bar-knob" id="progress-bar-knob"></div>
+            </div>
+          </div>
+          <span class="progress-time" id="progress-total-time">0:00</span>
+        </div>
+      </div>
+
+      <!-- Right: Utility/Volume options -->
+      <div class="now-playing-right">
+        <!-- Lyrics View Button -->
+        <button class="utility-btn" id="utility-lyrics" title="Lyrics">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 3c-5.52 0-10 4.48-10 10s4.48 10 10 10 10-4.48 10-10-4.48-10-10-10zm-1 5h2v2h-2v-2zm0 4h2v6h-2v-6z"/>
+          </svg>
+        </button>
+        <!-- Queue View Button -->
+        <button class="utility-btn" id="utility-queue" title="Queue">
+          <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor">
+            <path d="M15 12H1v-1.5h14V12zm0-4H1V6.5h14V8zm0-4H7V2.5h8V4zM1 1.5l4 2.5-4 2.5v-5z"/>
+          </svg>
+        </button>
+        <!-- Volume controls -->
+        <div class="volume-container">
+          <button class="utility-btn" id="utility-volume-btn" title="Mute">
+            <svg class="vol-high" viewBox="0 0 16 16" width="18" height="18" fill="currentColor">
+              <path d="M9.741.082a.75.75 0 0 1 .461.687v14.462a.75.75 0 0 1-1.222.58L4.17 12H1.75A1.75 1.75 0 0 1 0 10.25V5.75A1.75 1.75 0 0 1 1.75 4h2.42l4.81-3.792a.75.75 0 0 1 .76-.126zm-1.241 2.325L5.028 5.388a.75.75 0 0 1-.462.162H1.75a.25.25 0 0 0-.25.25v4.5c0 .138.112.25.25.25h2.816a.75.75 0 0 1 .462.162L8.5 13.593V2.407zM11.5 8c0-2.298 1.13-4.329 2.85-5.594a.75.75 0 1 1 .9 1.2c-1.354.996-2.25 2.628-2.25 4.394s.896 3.398 2.25 4.394a.75.75 0 1 1-.9 1.2C12.63 12.33 11.5 10.298 11.5 8z"/>
+            </svg>
+            <svg class="vol-mute" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" style="display: none;">
+              <path d="M13.86 5.47a.75.75 0 0 0-1.06 1.06L14.34 8l-1.54 1.53a.75.75 0 0 0 1.06 1.06L15.4 9.06l1.53 1.54a.75.75 0 0 0 1.06-1.06L16.46 8l1.53-1.53a.75.75 0 0 0-1.06-1.06L15.4 6.94l-1.54-1.47zM9.74.08a.75.75 0 0 1 .46.69v14.46a.75.75 0 0 1-1.22.58L4.17 12H1.75A1.75 1.75 0 0 1 0 10.25V5.75A1.75 1.75 0 0 1 1.75 4h2.42l4.81-3.79a.75.75 0 0 1 .76-.13zm-1.24 2.33L5.03 5.39a.75.75 0 0 1-.46.16H1.75a.25.25 0 0 0-.25.25v4.5c0 .14.11.25.25.25h2.82a.75.75 0 0 1 .46.16l3.47 2.73V2.41z"/>
+            </svg>
+          </button>
+          <div class="progress-bar-wrapper volume-bar-wrapper" id="volume-bar-container">
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="volume-bar-fill" style="width: 70%;"></div>
+              <div class="progress-bar-knob" id="volume-bar-knob" style="left: 70%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Navigation Bar (Bottom Navigation on screens <= 768px) -->
+    <nav id="mobile-nav">
+      <a href="#" class="mobile-nav-item active" id="mob-nav-home">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+          <path d="M12.5 3.247a1 1 0 0 0-1 0L4 7.577V22h5.5v-6h5v6H20V7.577l-7.5-4.33z"/>
+        </svg>
+        <span>Home</span>
+      </a>
+      <a href="#" class="mobile-nav-item" id="mob-nav-search">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <line x1="16" y1="16" x2="22" y2="22" stroke-linecap="round" />
+        </svg>
+        <span>Search</span>
+      </a>
+      <a href="#" class="mobile-nav-item" id="mob-nav-library">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+          <path d="M3 22a1 1 0 0 1-1-1V3a1 1 0 0 1 2 0v18a1 1 0 0 1-1 1zM12.5 2C10.567 2 9 3.567 9 5.5V19.5c0 1.933 1.567 3.5 3.5 3.5s3.5-1.567 3.5-3.5V5.5C16 3.567 14.433 2 12.5 2z"/>
+        </svg>
+        <span>Library</span>
+      </a>
+      <a href="#" class="mobile-nav-item" id="mob-nav-lyrics">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+          <path d="M12 3c-5.52 0-10 4.48-10 10s4.48 10 10 10 10-4.48 10-10-4.48-10-10-10zm-1 5h2v2h-2v-2zm0 4h2v6h-2v-6z"/>
+        </svg>
+        <span>Lyrics</span>
+      </a>
+    </nav>
+
+    <!-- Modal for Creating Playlist -->
+    <div class="modal-overlay" id="playlist-modal">
+      <div class="modal-card">
+        <h2>Create playlist</h2>
+        <button class="modal-close-btn" id="modal-close-btn">&times;</button>
+        <div class="modal-body">
+          <div class="modal-input-group">
+            <label for="playlist-name-input">Playlist name</label>
+            <input type="text" id="playlist-name-input" placeholder="My Playlist #1" autocomplete="off">
+          </div>
+          <div class="modal-input-group">
+            <label for="playlist-desc-input">Description (Optional)</label>
+            <textarea id="playlist-desc-input" placeholder="Give your playlist a lovely description." rows="3"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-flat" id="modal-cancel-btn">Cancel</button>
+          <button class="btn-green" id="modal-submit-btn">Create</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Playlist details modal -->
+    <div class="modal-overlay" id="edit-playlist-modal">
+      <div class="modal-card">
+        <h2>Edit details</h2>
+        <button class="modal-close-btn" id="edit-modal-close-btn">&times;</button>
+        <div class="modal-body">
+          <div class="modal-input-group">
+            <label for="edit-playlist-name">Name</label>
+            <input type="text" id="edit-playlist-name" placeholder="Playlist name">
+          </div>
+          <div class="modal-input-group">
+            <label for="edit-playlist-desc">Description</label>
+            <textarea id="edit-playlist-desc" placeholder="Add an optional description" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-flat" id="edit-modal-cancel-btn">Cancel</button>
+          <button class="btn-green" id="edit-modal-submit-btn">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div class="toast-container" id="toast-container"></div>
+  </div>
+
+  <!-- Audio Element -->
+  <audio id="main-audio"></audio>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
